@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahil Mohammad</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="sub">Number System Converter</h1>
+            <p class="m">C Programming Project - By - Sahil Mohammad - <span>BCA 1 Semester - Dezyne &Eacute;cole College</span></p>
+        </div>
+
+        <div class="main">
+            <div class="left-panel">
+                <h2>Program List</h2>
+                <ul id="list"></ul>
+            </div>
+
+            <div class="right-panel">
+                <h2 id="filename">Select a program</h2>
+                <h3>Code</h3>
+                <pre id="code">// Choose Program From <strong>Program List</strong></pre>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2026 Sahil Mohammad. All rights reserved.</p>
+        </div>
+    </div>
+
+    <script>
+        var titles = [
+            "Full Source Code",
+            "Header & Structure",
+            "Main",
+            "Decimal To Binary",
+            "Decimal To Octal",
+            "Decimal To HexaDecimal",
+            "Binary To Decimal",
+            "Binary To Octal",
+            "Binary To HexaDecimal",
+            "Octal To Binary",
+            "Octal To Decimal",
+            "Octal To HexaDecimal",
+            "HexaDecimal To Decimal",
+            "HexaDecimal To Binary",
+            "HexaDecimal To Octal"
+        ];
+
+        var list = document.getElementById("list");
+
+        titles.forEach(function (title, index) {
+            var li = document.createElement("li");
+            var a = document.createElement("a");
+
+            a.href = "javascript:void(0)";
+            a.textContent = title;
+            a.onclick = function () {
+                loadFile("programs/program" + index + ".c", index);
+            };
+
+            li.appendChild(a);
+            list.appendChild(li);
+        });
+
+        function loadFile(filename, index) {
+            var items = list.querySelectorAll("li");
+            for (var k = 0; k < items.length; k++) {
+                items[k].classList.toggle("active", k === index);
+            }
+
+            document.getElementById("filename").textContent = titles[index];
+
+            fetch(filename)
+                .then(function (response) {
+                    if (!response.ok) {
+                        throw new Error("Cannot load " + filename);
+                    }
+                    return response.text();
+                })
+                .then(function (data) {
+                    document.getElementById("code").textContent = data;
+                })
+                .catch(function (error) {
+                    document.getElementById("code").textContent =
+                        error.message +
+                        "\n\nOpen this page through a web server (for example: python -m http.server)" +
+                        " or GitHub Pages. fetch() does not work when opened as a file.";
+                });
+        }
+    </script>
+</body>
+
+</html>
